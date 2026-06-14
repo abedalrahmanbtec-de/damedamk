@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة دمي دمك - سجل بيانات تبرعك بالدم وساعد في إنقاذ الأرواح">
+    <title>منصة دمي دمك - بيانات التبرع</title>
+    <!-- تسريع تحميل الخط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Style/style.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!--  خلفية كريات الدم المتحركة                                   -->
+<!-- ============================================================ -->
+<div class="blood-bg" id="bloodBg"></div>
+
+
+<!-- ============================================================ -->
+<!--  صفحة بيانات التبرع - تظهر بعد تسجيل الدخول                  -->
+<!-- ============================================================ -->
+<div id="welcomePage" class="container">
+    <div class="card">
+        <h2 id="welcomeUser">أهلاً بك</h2>
+
+        <!-- رسالة حالة التبرع -->
+        <div id="availabilityMsg" class="hidden"
+             style="background:#fff0f0; border:1px solid #ffcccc; border-radius:8px;
+                    padding:10px 14px; margin-bottom:14px; font-size:0.88rem;
+                    color:#800000; font-weight:600; text-align:right;">
+        </div>
+
+        <!-- فصيلة الدم -->
+        <div class="form-group">
+            <label>فصيلة الدم</label>
+            <select id="updateBloodType">
+                <option value="">اختر الفصيلة</option>
+                <option value="A+">A+</option><option value="A-">A-</option>
+                <option value="B+">B+</option><option value="B-">B-</option>
+                <option value="O+">O+</option><option value="O-">O-</option>
+                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            </select>
+        </div>
+
+        <!-- المحافظة -->
+        <div class="form-group">
+            <label>المحافظة</label>
+            <select id="updateGovernorate">
+                <option value="">اختر المحافظة</option>
+                <option value="العاصمة">عمان</option><option value="إربد">إربد</option>
+                <option value="الزرقاء">الزرقاء</option><option value="البلقاء">البلقاء</option>
+                <option value="المفرق">المفرق</option><option value="الكرك">الكرك</option>
+                <option value="معان">معان</option><option value="الطفيلة">الطفيلة</option>
+                <option value="عجلون">عجلون</option><option value="جرش">جرش</option>
+                <option value="مأدبا">مأدبا</option><option value="العقبة">العقبة</option>
+            </select>
+        </div>
+
+        <!-- هل تبرعت من قبل؟ -->
+        <div class="form-group" style="margin-top:12px;">
+            <label>هل تبرعت من قبل؟</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="donatedBefore" value="yes"
+                           onclick="toggleDonationDate(true)"> نعم
+                </label>
+                <label>
+                    <input type="radio" name="donatedBefore" value="no"
+                           onclick="toggleDonationDate(false)" checked> لا
+                </label>
+            </div>
+        </div>
+
+        <!-- تاريخ آخر تبرع (يظهر عند اختيار نعم) -->
+        <div id="donationDateBox" class="form-group hidden">
+            <label>تاريخ آخر تبرع</label>
+            <input type="date" id="lastDonationDate" class="rtl-date">
+        </div>
+
+        <!-- هل تعاني من أمراض مزمنة؟ -->
+        <div class="form-group">
+            <label>هل تعاني من أمراض مزمنة؟</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="hasDisease" value="yes"
+                           onclick="toggleDiseaseSelect(true)"> نعم
+                </label>
+                <label>
+                    <input type="radio" name="hasDisease" value="no"
+                           onclick="toggleDiseaseSelect(false)" checked> لا
+                </label>
+            </div>
+        </div>
+
+        <!-- نوع المرض (يظهر عند اختيار نعم) -->
+        <div id="diseaseBox" class="form-group hidden">
+            <label>اختر المرض المزمن المصاب به:</label>
+            <select id="chronicDiseaseSelect">
+                <option value="">اختر من القائمة</option>
+                <option value="heart">أمراض القلب والشرايين</option>
+                <option value="kidney">الفشل الكلوي</option>
+            </select>
+        </div>
+
+        <button id="btn_saveBlood" class="btn-primary">حفظ البيانات</button>
+        <button onclick="logoutUser()" class="btn-secondary">تسجيل الخروج</button>
+    </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  السكريبتات                                                   -->
+<!-- ============================================================ -->
+
+<!-- دوال الحقول الإضافية -->
+<script>
+    // إظهار أو إخفاء حقل تاريخ آخر تبرع
+    function toggleDonationDate(show) {
+        document.getElementById("donationDateBox").classList.toggle("hidden", !show);
+    }
+
+    // إظهار أو إخفاء قائمة الأمراض المزمنة
+    function toggleDiseaseSelect(show) {
+        document.getElementById("diseaseBox").classList.toggle("hidden", !show);
+    }
+
+    // تسجيل الخروج والرجوع للرئيسية
+    function logoutUser() {
+        if (!confirm("هل أنت متأكد من تسجيل الخروج؟")) return;
+        sessionStorage.removeItem("currentUserID");
+        sessionStorage.removeItem("userName");
+        window.location.href = "موقع دمي دمك (1).html";
+    }
+
+    // التحقق من تسجيل الدخول عند تحميل الصفحة
+    const currentUserID = sessionStorage.getItem("currentUserID");
+    const userName      = sessionStorage.getItem("userName");
+
+    if (!currentUserID) {
+        alert("يرجى تسجيل الدخول أولاً.");
+        window.location.href = "موقع دمي دمك (1).html";
+    } else {
+        document.getElementById("welcomeUser").innerText = "أهلاً بك يا " + userName;
+    }
+</script>
+
+<!-- Firebase: تحميل البيانات المحفوظة وحفظ البيانات الجديدة -->
+<script type="module">
+    import { initializeApp }           from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc,
+             setDoc, getDoc }          from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey:            "AIzaSyDqHX2vRm60SOTV-x9CsEvF1-X67BRp_ek",
+        authDomain:        "newproject-81453.firebaseapp.com",
+        projectId:         "newproject-81453",
+        storageBucket:     "newproject-81453.firebasestorage.app",
+        messagingSenderId: "901462199235",
+        appId:             "1:901462199235:web:a77f05df076b5a2ce94b76",
+    };
+    const app = initializeApp(firebaseConfig);
+    const db  = getFirestore(app);
+
+    const userID = sessionStorage.getItem("currentUserID");
+
+    // ── تحميل البيانات المحفوظة مسبقاً ────────────────────
+    try {
+        const bloodDoc = await getDoc(doc(db, "blood_data", userID));
+        if (bloodDoc.exists()) {
+            const d = bloodDoc.data();
+            if (d.bloodType)   document.getElementById("updateBloodType").value    = d.bloodType;
+            if (d.governorate) document.getElementById("updateGovernorate").value  = d.governorate;
+            if (d.lastDonationDate && d.lastDonationDate !== "لم يتبرع سابقاً") {
+                document.querySelector('input[name="donatedBefore"][value="yes"]').checked = true;
+                toggleDonationDate(true);
+                document.getElementById("lastDonationDate").value = d.lastDonationDate;
+            }
+
+            // عرض حالة الإتاحة
+            const msg = document.getElementById("availabilityMsg");
+            if (d.available === false && d.availableFrom) {
+                msg.classList.remove("hidden");
+                msg.innerHTML = ` بياناتك غير متاحة للمتلقين حالياً.<br>ستظهر بياناتك بتاريخ: <strong>${d.availableFrom}</strong>`;
+            } else if (d.available === true) {
+                msg.classList.remove("hidden");
+                msg.style.background = "#f0fff4";
+                msg.style.borderColor = "#b2f2bb";
+                msg.style.color = "#2d6a4f";
+                msg.innerHTML = ` بياناتك متاحة للمتلقين الآن.`;
+            }
+        }
+    } catch (_) {}
+
+    // ── حفظ بيانات التبرع ──────────────────────────────────
+    document.getElementById("btn_saveBlood").onclick = async () => {
+        const bloodType     = document.getElementById("updateBloodType").value;
+        const governorate   = document.getElementById("updateGovernorate").value;
+        const donatedBefore = document.querySelector('input[name="donatedBefore"]:checked').value;
+        const hasDisease    = document.querySelector('input[name="hasDisease"]:checked').value;
+
+        // التحقق من الحقول الأساسية
+        if (!bloodType || !governorate)
+            return alert("يرجى اختيار فصيلة الدم والمحافظة.");
+
+        // رفض التبرع إذا كان لديه مرض مزمن
+        if (hasDisease === "yes" && document.getElementById("chronicDiseaseSelect").value !== "")
+            return alert("عذراً، لا يمكنك التبرع بالدم بناءً على المعايير الطبية.");
+
+        let lastDateVal = "";
+
+        if (donatedBefore === "yes") {
+            lastDateVal = document.getElementById("lastDonationDate").value;
+            if (!lastDateVal) return alert("يرجى تحديد تاريخ آخر تبرع.");
+
+            // حساب الأيام المنقضية منذ آخر تبرع
+            const lastDate      = new Date(lastDateVal);
+            const today         = new Date(); today.setHours(0, 0, 0, 0);
+            const diffDays      = Math.floor((today - lastDate) / 86400000);
+            const remainingDays = 90 - diffDays;
+
+            if (remainingDays > 0) {
+                // لم يمر 90 يوماً → حفظ بدون إتاحة للمتلقين
+                alert(` لم يمر 90 يوماً على آخر تبرع.\nستظهر بياناتك للمتلقين بعد ${remainingDays} يوم.`);
+                await saveData(bloodType, governorate, lastDateVal, false,
+                    new Date(lastDate.getTime() + 90 * 86400000).toISOString().split("T")[0]);
+                return;
+            }
+        }
+
+        // حفظ البيانات وإتاحتها للمتلقين فوراً
+        await saveData(bloodType, governorate, lastDateVal || "لم يتبرع سابقاً", true, "");
+        alert(" تم حفظ بياناتك!.");
+    };
+
+    // ── دالة الحفظ في Firebase ─────────────────────────────
+    async function saveData(bloodType, governorate, lastDate, available, availableFrom) {
+        try {
+            const userRef  = await getDoc(doc(db, "users", userID));
+            if (!userRef.exists()) return alert("الرجاء تسجيل الدخول مجدداً.");
+            const userData = userRef.data();
+
+            await setDoc(doc(db, "blood_data", userID), {
+                userID,
+                bloodType,
+                governorate,
+                lastDonationDate: lastDate,
+                userName:         userData.name,
+                userPhone:        userData.phone,
+                available,
+                availableFrom,
+            });
+        } catch (e) {
+            alert("حدث خطأ أثناء الحفظ: " + e.message);
+        }
+    }
+</script>
+
+<!-- الويدجتس المشتركة: شات + صوت + فيديو + كريات -->
+<script src="JS/widgets.js" defer></script>
+
+</body>
+</html>

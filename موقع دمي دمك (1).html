@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة دمي دمك - ربط المتبرعين بالدم مع المحتاجين في الأردن بضغطة زر">
+    <title>منصة دمي دمك - الصفحة الرئيسية</title>
+    <!-- تسريع تحميل الخط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Style/style.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!--  خلفية كريات الدم المتحركة                                   -->
+<!-- ============================================================ -->
+<div class="blood-bg" id="bloodBg"></div>
+
+
+<!-- ============================================================ -->
+<!--  الصفحة الرئيسية - الاختيار بين متبرع / معلومات / متلقي      -->
+<!-- ============================================================ -->
+<div id="mainInterface" class="container">
+    <div class="card main-card">
+        <h1>أهلاً بكم في <span>دمي دمك</span></h1>
+        <p class="subtitle">إنقاذ حياة بضغطة زر</p>
+
+        <div class="options-grid">
+            <!-- زر المتبرع -->
+            <div onclick="openModal()" class="action-box">
+                <h3>متبرع</h3>
+                <p>أريد التبرع</p>
+            </div>
+            <!-- زر المعلومات -->
+            <div onclick="openInfoModal()" class="action-box">
+                <h3>معلومات</h3>
+                <p>إرشادات</p>
+            </div>
+            <!-- زر المتلقي -->
+            <div onclick="window.location.href='recipient.html'" class="action-box">
+                <h3>متلقي</h3>
+                <p>أبحث عن متبرع</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  مودال تسجيل الدخول وإنشاء الحساب                            -->
+<!-- ============================================================ -->
+<div id="authModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="destroyAndCloseModal()">&times;</span>
+
+        <!-- قسم تسجيل الدخول -->
+        <div id="loginSection">
+            <h2>دخول المتبرع</h2>
+
+            <div class="form-group">
+                <label>الرقم الوطني</label>
+                <input type="text" id="loginNationalID" maxlength="10"
+                       placeholder="أدخل الرقم الوطني">
+            </div>
+
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="loginPass"
+                       placeholder="أدخل كلمة المرور">
+            </div>
+
+            <button id="btn_login" class="btn-primary">تسجيل الدخول</button>
+            <p class="toggle">
+                ليس لديك حساب؟
+                <span onclick="toggleAuth()">حساب جديد</span>
+            </p>
+        </div>
+
+        <!-- قسم إنشاء حساب جديد -->
+        <div id="signupSection" class="hidden">
+            <h2>تسجيل متبرع جديد</h2>
+
+            <div class="form-group">
+                <label>الاسم الرباعي</label>
+                <input type="text" id="regName" placeholder="أدخل اسمك رباعياً">
+            </div>
+
+            <div class="form-group">
+                <label>الرقم الوطني</label>
+                <input type="text" id="regID" maxlength="10"
+                       placeholder="أدخل الرقم الوطني">
+            </div>
+
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="tel" id="regPhone" maxlength="10"
+                       placeholder="07xxxxxxxx">
+            </div>
+
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="regPass"
+                       placeholder="أدخل كلمة المرور (6 خانات+)">
+            </div>
+
+            <button id="btn_signup" class="btn-primary">إنشاء الحساب</button>
+            <p class="toggle">
+                لديك حساب؟
+                <span onclick="toggleAuth()">تسجيل دخول</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  مودال المعلومات العامة عن التبرع                             -->
+<!-- ============================================================ -->
+<div id="infoModal" class="modal">
+    <div class="modal-content" style="max-width:520px;">
+        <span class="close" onclick="closeInfoModal()">&times;</span>
+        <h2 style="color:#800000; margin-bottom:16px; font-size:1.2rem; font-weight:700;">
+            دليل التبرع بالدم
+        </h2>
+
+        <div style="text-align:right; font-size:0.9rem; color:#444; line-height:2;">
+
+            <p style="font-weight:700; color:#800000; margin-bottom:8px; font-size:0.95rem;">
+                شروط التبرع الأساسية:
+            </p>
+            <ul style="padding-right:20px; margin-bottom:16px; color:#444; font-weight:600;">
+                <li>العمر بين <strong style="color:#222;">18 – 65 عاماً</strong></li>
+                <li>الوزن <strong style="color:#222;">50 كغم أو أكثر</strong></li>
+                <li>الخلو التام من الأمراض المعدية السارية</li>
+                <li>لا تعاني من أمراض مزمنة شديدة (قلب، كلى)</li>
+                <li>مستوى الهيموغلوبين ضمن المعدل الطبيعي</li>
+            </ul>
+
+            <p style="font-weight:700; color:#800000; margin-bottom:8px; font-size:0.95rem;">
+                نصائح قبل التبرع:
+            </p>
+            <ul style="padding-right:20px; color:#444; font-weight:600;">
+                <li>اشرب كمية كافية من الماء قبل التبرع</li>
+                <li>تناول وجبة خفيفة قبل ساعة من التبرع</li>
+                <li>ارتدِ ملابس ذات أكمام قصيرة أو قابلة للطي</li>
+                <li>احضر هويتك الشخصية معك</li>
+            </ul>
+        </div>
+
+        <button onclick="closeInfoModal()" class="btn-secondary" style="margin-top:18px;">
+            إغلاق
+        </button>
+    </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  السكريبتات                                                   -->
+<!-- ============================================================ -->
+
+<!-- مكتبة Leaflet للخريطة -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- ملف رسائل التنبيه والدوال المساعدة -->
+<script>
+    // رسائل التنبيه العربية المركزية
+    window._t = {
+        alertLoginEmpty:   "الرجاء إدخال البيانات كاملة.",
+        alertWrongCreds:   "الرقم الوطني أو كلمة المرور غير صحيحة.",
+        alertSignupEmpty:  "يرجى ملء جميع الحقول.",
+        alertIdShort:      "الرقم الوطني يجب أن يكون 10 أرقام.",
+        alertDuplicate:    "هذا الرقم الوطني مسجل مسبقاً. إذا كان حسابك، يرجى تسجيل الدخول.",
+        alertSignupSuccess:"تم إنشاء حسابك بنجاح!",
+        welcomePrefix:     "أهلاً بك يا ",
+    };
+
+    // دوال المودالات
+    function openModal()      { document.getElementById("authModal").style.display = "flex"; }
+    function closeModal()     { document.getElementById("authModal").style.display = "none"; }
+    function openInfoModal()  { document.getElementById("infoModal").style.display = "flex"; }
+    function closeInfoModal() { document.getElementById("infoModal").style.display = "none"; }
+
+    // التبديل بين تسجيل الدخول وإنشاء الحساب
+    function toggleAuth() {
+        document.getElementById("loginSection").classList.toggle("hidden");
+        document.getElementById("signupSection").classList.toggle("hidden");
+    }
+
+    // إغلاق المودال ومسح الحقول والرجوع لتسجيل الدخول
+    function destroyAndCloseModal() {
+        document.getElementById("loginNationalID").value = "";
+        document.getElementById("loginPass").value       = "";
+        document.getElementById("regName").value         = "";
+        document.getElementById("regID").value           = "";
+        document.getElementById("regPhone").value        = "";
+        document.getElementById("regPass").value         = "";
+        document.getElementById("loginSection").classList.remove("hidden");
+        document.getElementById("signupSection").classList.add("hidden");
+        closeModal();
+    }
+</script>
+
+<!-- Firebase: تسجيل الدخول وإنشاء الحساب -->
+<script type="module">
+    import { initializeApp }           from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc,
+             setDoc, getDoc }          from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // إعدادات Firebase
+    const firebaseConfig = {
+        apiKey:            "AIzaSyDqHX2vRm60SOTV-x9CsEvF1-X67BRp_ek",
+        authDomain:        "newproject-81453.firebaseapp.com",
+        projectId:         "newproject-81453",
+        storageBucket:     "newproject-81453.firebasestorage.app",
+        messagingSenderId: "901462199235",
+        appId:             "1:901462199235:web:a77f05df076b5a2ce94b76",
+    };
+    const app = initializeApp(firebaseConfig);
+    const db  = getFirestore(app);
+
+    // ── تشفير كلمة المرور ──────────────────────────────────
+    function hashPass(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = ((hash << 5) - hash) + str.charCodeAt(i);
+            hash |= 0;
+        }
+        return "h_" + Math.abs(hash).toString(36);
+    }
+
+    // ── تسجيل الدخول ───────────────────────────────────────
+    document.getElementById("btn_login").onclick = async () => {
+        const nationalID = document.getElementById("loginNationalID").value.trim();
+        const pass       = document.getElementById("loginPass").value;
+
+        if (!nationalID || !pass)        return alert(window._t.alertLoginEmpty);
+        if (!/^\d{10}$/.test(nationalID)) return alert("الرقم الوطني يجب أن يكون 10 أرقام فقط.");
+
+        try {
+            const userDoc = await getDoc(doc(db, "users", nationalID));
+            if (userDoc.exists() && userDoc.data().pass === hashPass(pass)) {
+                const firstName = userDoc.data().name.split(/\s+/)[0];
+                sessionStorage.setItem("currentUserID", userDoc.id);
+                sessionStorage.setItem("userName", firstName);
+                document.getElementById("authModal").style.display = "none";
+                window.location.href = "donor-profile.html";
+            } else {
+                alert(window._t.alertWrongCreds);
+            }
+        } catch (e) { alert("خطأ بتسجيل الدخول: " + e.message); }
+    };
+
+    // ── إنشاء حساب جديد ────────────────────────────────────
+    document.getElementById("btn_signup").onclick = async () => {
+        const id    = document.getElementById("regID").value.trim();
+        const name  = document.getElementById("regName").value.trim();
+        const pass  = document.getElementById("regPass").value;
+        const phone = document.getElementById("regPhone").value.trim();
+
+        if (!id || !name || !pass || !phone) return alert(window._t.alertSignupEmpty);
+        if (!/^\d{10}$/.test(id))            return alert(window._t.alertIdShort);
+        if (!/^07[0-9]{8}$/.test(phone))     return alert("رقم الهاتف غير صحيح. يجب أن يبدأ بـ 07 ويكون 10 أرقام.");
+        if (/\d/.test(name))                 return alert("الاسم يجب أن يحتوي على حروف فقط.");
+        if (pass.length < 6)                 return alert("كلمة المرور يجب أن تكون 6 خانات على الأقل.");
+
+        try {
+            const existing = await getDoc(doc(db, "users", id));
+            if (existing.exists()) return alert(window._t.alertDuplicate);
+
+            await setDoc(doc(db, "users", id), {
+                name, id, pass: hashPass(pass), phone,
+            });
+
+            alert(window._t.alertSignupSuccess);
+            const firstName = name.split(/\s+/)[0];
+            sessionStorage.setItem("currentUserID", id);
+            sessionStorage.setItem("userName", firstName);
+            document.getElementById("authModal").style.display = "none";
+            window.location.href = "donor-profile.html";
+        } catch (e) { alert("فشلت العملية: " + e.message); }
+    };
+</script>
+
+<!-- الويدجتس المشتركة: شات + صوت + فيديو + كريات -->
+<script src="JS/widgets.js" defer></script>
+
+</body>
+</html>
